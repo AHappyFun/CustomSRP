@@ -19,7 +19,7 @@ float3 GetLighting(Fragment frag, Surface surfaceWS, BRDF brdf, GI gi){
 	MyShadowData shadowData = GetShadowData(surfaceWS);
 	shadowData.shadowMask = gi.shadowMask;
 
-	//间接
+	//闂存帴
 	float3 indirect;
 #if defined(_IBL_GI)
 	indirect = IBLGI(surfaceWS, brdf);
@@ -27,7 +27,7 @@ float3 GetLighting(Fragment frag, Surface surfaceWS, BRDF brdf, GI gi){
 	indirect = IndirectBRDF(surfaceWS, brdf, gi.diffuse, gi.specular);
 #endif
 
-	//直接
+	//鐩存帴
 	float3 direct = 0;
 	for(int i = 0; i < GetDirLightCount(); i++){
 		Light light = GetDirectionLight(i, surfaceWS, shadowData);
